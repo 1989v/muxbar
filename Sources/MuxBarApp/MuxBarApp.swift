@@ -150,12 +150,23 @@ struct MuxBarApp: App {
             Text(L.appName)
                 .font(.headline)
             Spacer()
-            if case .connected = appState.sessionStore.connectionState {
-                Circle().fill(.green).frame(width: 8, height: 8)
-            } else {
-                Circle().fill(.orange).frame(width: 8, height: 8)
-            }
+            ConnectionDot(store: appState.sessionStore)
         }
         .padding(8)
+    }
+}
+
+/// Green once tmux is connected, orange otherwise. Observes the SessionStore itself:
+/// MuxBarApp only re-renders when AppState changes, so reading
+/// appState.sessionStore.connectionState inline left the dot stuck on its first value.
+private struct ConnectionDot: View {
+    @ObservedObject var store: SessionStore
+
+    var body: some View {
+        if case .connected = store.connectionState {
+            Circle().fill(.green).frame(width: 8, height: 8)
+        } else {
+            Circle().fill(.orange).frame(width: 8, height: 8)
+        }
     }
 }
