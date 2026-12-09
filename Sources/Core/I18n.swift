@@ -124,7 +124,7 @@ public enum L {
 
     /// 매번 lookup — 언어 변경 후 재시작 시 새 lproj 가 적절히 적용되도록 cache 안 함.
     private static func lookup(_ key: String) -> String {
-        NSLocalizedString(key, bundle: .module, comment: "")
+        NSLocalizedString(key, bundle: .muxbarCore, comment: "")
     }
 }
 
