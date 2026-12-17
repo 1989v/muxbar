@@ -52,12 +52,16 @@ final class I18nTests: XCTestCase {
 
     @MainActor
     func test_applyAtLaunch_auto_removesAppleLanguagesKey() {
-        let defaults = makeIsolatedDefaults()
+        let suite = "muxbar.test.locale.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(["en"], forKey: "AppleLanguages")
         let svc = LocaleService(defaults: defaults)
         svc.preference = .auto
         svc.applyAtLaunch()
-        XCTAssertNil(defaults.array(forKey: "AppleLanguages"))
+        // Read only this suite's own domain: `defaults.array(forKey:)` falls back to the
+        // global domain, which holds the Mac's system languages (e.g. ["en-US", "ar-US"]).
+        XCTAssertNil(defaults.persistentDomain(forName: suite)?["AppleLanguages"])
     }
 
     @MainActor
