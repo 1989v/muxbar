@@ -83,6 +83,11 @@ public final class AppState: ObservableObject {
 
         // 메뉴바 숫자는 메뉴를 열기 전부터 보여야 하므로 bootstrap 이 아니라 init 에서 시작.
         usageStore.start()
+
+        // Connect to tmux at launch, not on the first menu open: session-ended
+        // notifications and hotkeys depend on it, and after a login or restart the
+        // menu may not be opened for hours. ensureBootstrapped runs it only once.
+        Task { @MainActor [weak self] in await self?.ensureBootstrapped() }
     }
 
     public func bootstrap() async {

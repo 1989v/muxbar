@@ -50,7 +50,10 @@ public struct SessionListView: View {
                 }
                 .padding(.horizontal, 8)
             }
-            .frame(maxHeight: CGFloat(min(store.userVisibleSessions.count, visibleRowLimit)) * rowHeight)
+            // A fixed height, not maxHeight: the menu window has already sized itself to the
+            // empty placeholder when sessions arrive, and a ScrollView with only a maximum
+            // shrinks to fit that space, leaving the list a few points tall.
+            .frame(height: CGFloat(min(store.userVisibleSessions.count, visibleRowLimit)) * rowHeight)
         }
     }
 
